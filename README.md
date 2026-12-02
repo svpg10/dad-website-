@@ -38,9 +38,8 @@ then open http://localhost:8000. Fonts load from Google Fonts, so you need an in
 4. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
 5. After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
 
-Optional: once you know the live address, change `assets/og.png` in the `og:image` lines of
-`index.html` and `profile.html` to the full URL (for example
-`https://<your-username>.github.io/<repository-name>/assets/og.png`) so LinkedIn and WhatsApp show the preview image.
+Live at **https://svpg10.github.io/dad-website-/**. The `og:image` tags already point at that address,
+so LinkedIn and WhatsApp show the preview card.
 
 ## Changing the portrait
 
