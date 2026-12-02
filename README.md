@@ -27,21 +27,7 @@ Double-click `index.html`, or serve the folder:
 python -m http.server 8000
 ```
 
-then open http://localhost:8000. Fonts load from Google Fonts, so you need an internet connection.
 
-## Deploy on GitHub Pages
-
-1. Create a new repository on GitHub, for example `venkatasivagupta`.
-2. Upload the **contents** of this `website` folder to the repository root
-   (so `index.html` sits at the top level, not inside a subfolder).
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
-5. After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
-
-Live at **https://svpg10.github.io/dad-website-/**. The `og:image` tags already point at that address,
-so LinkedIn and WhatsApp show the preview card.
-
-## Changing the portrait
 
 `js/portrait-data.js` holds the portrait, already straightened, cut out and tone-mapped.
 To use a different photo, replace that file with a new prepared image in the same format.
