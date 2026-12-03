@@ -41,6 +41,8 @@ body.leaving .fade{opacity:0;translate:0 -8px;transition-duration:.45s;transitio
 .foot{position:absolute;z-index:4;left:var(--edge);right:var(--edge);bottom:24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;
   font:400 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--cream-2);transition-delay:.3s}
 .foot .r{text-align:right}
+.foot .mail{color:var(--cream);text-transform:none;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
+.foot .mail:hover,.foot .mail:focus-visible{border-color:var(--cream)}
 .cta{display:inline-flex;align-items:center;gap:12px;padding:15px 24px;border-radius:999px;text-decoration:none;background:var(--cream);color:var(--bg);
   font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transition:transform .35s var(--ease),box-shadow .35s}
 .cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 24px 50px -18px rgba(0,0,0,.65)}

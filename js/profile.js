@@ -16,6 +16,14 @@
   }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.rv, .row').forEach(el => io.observe(el));
 
+  /* the site's four inks, sampled anywhere from 0 to 1: cobalt, violet, rose, amber */
+  const STOPS = [[35, 73, 201], [107, 63, 212], [217, 72, 110], [232, 154, 46]];
+  function spectrum(t) {
+    t = Math.min(1, Math.max(0, t)) * (STOPS.length - 1);
+    const i = Math.min(STOPS.length - 2, Math.floor(t)), f = t - i, a = STOPS[i], b = STOPS[i + 1];
+    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
+  }
+
   /* ---------- the path: a packet travels down the line as you read ---------- */
   const rowsBox = document.querySelector('.rows'), packet = rowsBox.querySelector('.packet'), trail = rowsBox.querySelector('.trail');
   const rows = [...rowsBox.querySelectorAll('.row')];
@@ -24,11 +32,13 @@
     const y = Math.min(r.height, Math.max(0, innerHeight * 0.6 - r.top));
     packet.style.transform = `translateY(${y - 5}px)`;
     trail.style.height = y + 'px';
+    rowsBox.style.setProperty('--rows-h', r.height + 'px');
+    packet.style.background = spectrum(r.height ? y / r.height : 0);
     rows.forEach(row => row.classList.toggle('passed', row.offsetTop + 38 <= y));
   }
   function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    prog.style.setProperty('--p', (max > 0 ? scrollY / max : 0).toFixed(4));
     let title = 'A profile';
     for (const c of chapters) if (c.getBoundingClientRect().top < innerHeight * 0.35) title = c.dataset.title;
     if (head.textContent !== title) head.innerHTML = '<b>' + title + '</b>';
@@ -55,8 +65,8 @@
     nec: ['NEC Japan', 'The CLI and a traffic-management device for the UX router, testing of the UX-SS router, and the design of an SNMPv3 project.'],
     alu: ['Alcatel-Lucent, now Nokia', 'Several releases of ISAM LANX, EBCU, FTTU and WTD, with L2/L3 switch enhancements.'],
     jnpr: ['Juniper', 'Development and maintenance of JUNOSe, the operating system of its E-series routers.'],
-    orcl: ['Oracle', 'One of the Tier-1 clients he has delivered for.'],
-    hp: ['HP', 'One of the Tier-1 clients he has delivered for.'],
+    orcl: ['Oracle', "One of the Tier-1 clients I've delivered for."],
+    hp: ['HP', "One of the Tier-1 clients I've delivered for."],
   };
   const peek = document.querySelector('.peek'), pk = peek.querySelector('b'), pp = peek.querySelector('p');
   const inline = document.querySelector('.peek-inline');
@@ -98,7 +108,7 @@
       '  show career       the path, one line per role',
       '  show education    degrees and schools',
       '  whoami            the short version',
-      '  ping gupta        how to reach him',
+      '  ping venkatasiva  how to reach me',
       '  clear             clear the screen',
       '<span class="dim">Tab completes. The up arrow brings back the last command.</span>'],
     'show skills': () => [
@@ -132,27 +142,29 @@
       'S Venkata Siva Prasad Gupta',
       'Director Engineering, Capgemini Engineering. Greater Chennai Area.',
       '<span class="dim">26 years in networking and datacom, starting at TCS in 2000.</span>'],
-    'ping gupta': () => [
-      'PING gupta (linkedin.com/in/venkatasivagupta)',
-      '<span class="dim">The fastest route is a LinkedIn message:</span>',
-      '  <a href="https://www.linkedin.com/in/venkatasivagupta" target="_blank" rel="noopener">linkedin.com/in/venkatasivagupta ↗</a>'],
+    'ping venkatasiva': () => [
+      'PING venkatasiva (linkedin.com/in/venkatasivagupta)',
+      '<span class="dim">Reach me on LinkedIn or by email:</span>',
+      '  <a href="https://www.linkedin.com/in/venkatasivagupta" target="_blank" rel="noopener">linkedin.com/in/venkatasivagupta ↗</a>',
+      '  <a href="mailto:svspgupta@yahoo.com">svspgupta@yahoo.com</a>'],
   };
   const ALIAS = { 'show skills endorsed': 'show skills', 'skills': 'show skills', 'expertise': 'show expertise', 'career': 'show career', 'show path': 'show career',
-    'education': 'show education', 'ping': 'ping gupta', 'contact': 'ping gupta', '?': 'help', 'ls': 'help' };
+    'education': 'show education', 'ping': 'ping venkatasiva', 'ping gupta': 'ping venkatasiva', 'contact': 'ping venkatasiva', 'email': 'ping venkatasiva', '?': 'help', 'ls': 'help' };
+  const PROMPT = 'venkatasiva#';
   const names = [...Object.keys(CMDS), 'clear'];
   const history = []; let hIdx = 0, busy = false;
 
   function print(html) { out.insertAdjacentHTML('beforeend', html + '\n'); screen.scrollTop = screen.scrollHeight; }
   function run(raw) {
     const cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ');
-    print('<span class="p">gupta#</span> ' + esc(raw));
+    print('<span class="p">' + PROMPT + '</span> ' + esc(raw));
     if (!cmd) return;
     history.push(raw); hIdx = history.length;
     if (cmd === 'clear') { out.innerHTML = ''; return; }
     const key = CMDS[cmd] ? cmd : ALIAS[cmd];
     if (!key) {
       const at = Math.max(0, raw.search(/\S/));
-      print(' '.repeat(7 + at) + '<span class="err">^</span>');
+      print(' '.repeat(PROMPT.length + 1 + at) + '<span class="err">^</span>');
       print('<span class="err">% Invalid input detected at \'^\' marker.</span>  <span class="dim">Type help.</span>');
       return;
     }
@@ -182,13 +194,31 @@
       e.preventDefault();
       const v = input.value.toLowerCase(); const m = names.filter(n => n.startsWith(v));
       if (m.length === 1) input.value = m[0];
-      else if (m.length > 1) { print('<span class="p">gupta#</span> ' + esc(input.value)); print('<span class="dim">' + m.join('   ') + '</span>'); }
+      else if (m.length > 1) { print('<span class="p">' + PROMPT + '</span> ' + esc(input.value)); print('<span class="dim">' + m.join('   ') + '</span>'); }
     }
     else if (e.key === 'ArrowUp') { if (hIdx > 0) { hIdx--; input.value = history[hIdx]; } e.preventDefault(); }
     else if (e.key === 'ArrowDown') { if (hIdx < history.length) { hIdx++; input.value = history[hIdx] || ''; } e.preventDefault(); }
   });
   document.querySelectorAll('.sugg button').forEach(b => b.addEventListener('click', () => { if (!busy) typeAndRun(b.dataset.cmd); }));
 
-  function loop() { movePeek(); requestAnimationFrame(loop); }
+  /* ---------- the 2017 badge: turns steadily, races while you scroll, then eases back to its own pace ---------- */
+  const spinRot = document.querySelector('.spin-rot'), spinCore = document.querySelector('.spin-core');
+  let angle = 0, boost = 0, lastY = scrollY, lastT = performance.now();
+  function spin(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const dy = scrollY - lastY; lastY = scrollY;
+    if (!REDUCE) {
+      boost += dy * 2.2;                                    // scrolling winds it up, in the scroll's direction
+      boost *= Math.exp(-dt * 2.6);                         // then it settles back to the resting pace
+      boost = Math.max(-900, Math.min(900, boost));
+      angle = (angle + (16 + boost) * dt) % 360;
+      spinRot.setAttribute('transform', `rotate(${angle.toFixed(2)} 60 60)`);
+      const k = Math.min(1, Math.abs(boost) / 600);
+      spinCore.style.background = spectrum(0.15 + k * 0.85);
+      spinCore.style.transform = `scale(${1 + k * 0.6})`;
+    }
+  }
+
+  function loop(now) { movePeek(); if (spinRot) spin(now); requestAnimationFrame(loop); }
   requestAnimationFrame(loop);
 })();
