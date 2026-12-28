@@ -1,4 +1,10 @@
+<div align="center">
+
 # S Venkata Siva Prasad Gupta — personal site
+
+<p><img src="https://img.shields.io/badge/HTML-1f2937?style=flat-square" alt="HTML"> <img src="https://img.shields.io/badge/CSS-1f2937?style=flat-square" alt="CSS"> <img src="https://img.shields.io/badge/JavaScript-1f2937?style=flat-square" alt="JavaScript"></p>
+
+</div>
 
 A two-page static site: a halftone portrait landing page and an editorial profile.
 No build step, no framework. Plain HTML, CSS and JavaScript.
@@ -31,3 +37,9 @@ python -m http.server 8000
 
 `js/portrait-data.js` holds the portrait, already straightened, cut out and tone-mapped.
 To use a different photo, replace that file with a new prepared image in the same format.
+
+---
+
+<div align="center">
+<sub>Built by <a href="https://github.com/svpg10">SVPG</a> · <a href="https://svpg.vercel.app">Portfolio</a> · <a href="https://www.linkedin.com/in/svpg-vlsi">LinkedIn</a></sub>
+</div>
